@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>市場調査レポート生成ツール</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">📊</span>
+        <span class="logo-text">MarketResearch AI</span>
+      </div>
+      <p class="header-sub">Claude が業種・地域を分析し、包括的な市場調査レポートを生成します</p>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- Input Form -->
+    <section class="card input-card" id="input-section">
+      <h2 class="card-title">調査条件を入力</h2>
+      <form id="research-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="industry">業種 <span class="required">*</span></label>
+            <input
+              type="text"
+              id="industry"
+              name="industry"
+              placeholder="例：飲食業、EC・小売業、SaaS、フィットネス業"
+              required
+              autocomplete="off"
+            >
+          </div>
+          <div class="form-group">
+            <label for="region">地域 <span class="required">*</span></label>
+            <input
+              type="text"
+              id="region"
+              name="region"
+              placeholder="例：東京都、関東地方、日本全国、東南アジア"
+              required
+              autocomplete="off"
+            >
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn" class="btn btn-primary">
+            <span class="btn-icon">🔍</span>
+            市場調査を開始する
+          </button>
+        </div>
+      </form>
+
+      <!-- Quick examples -->
+      <div class="examples">
+        <span class="examples-label">例：</span>
+        <button class="example-chip" data-industry="カフェ・コーヒーショップ" data-region="東京都">カフェ／東京</button>
+        <button class="example-chip" data-industry="フィットネスジム" data-region="日本全国">フィットネス／全国</button>
+        <button class="example-chip" data-industry="Eコマース（ファッション）" data-region="東南アジア">EC・ファッション／東南アジア</button>
+        <button class="example-chip" data-industry="SaaS（人事管理）" data-region="国内中小企業">HR SaaS／国内</button>
+      </div>
+    </section>
+
+    <!-- Progress Section -->
+    <section class="card progress-card hidden" id="progress-section">
+      <div class="progress-header">
+        <div class="spinner"></div>
+        <div>
+          <h3 id="progress-title">市場調査を実行中...</h3>
+          <p id="progress-subtitle" class="progress-subtitle">Claude が分析しています。しばらくお待ちください。</p>
+        </div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <div class="progress-steps" id="progress-steps">
+        <div class="step step-active" data-step="1">市場環境分析</div>
+        <div class="step" data-step="2">ターゲット層分析</div>
+        <div class="step" data-step="3">競合他社分析</div>
+        <div class="step" data-step="4">自社評価</div>
+        <div class="step" data-step="5">戦略的示唆</div>
+      </div>
+    </section>
+
+    <!-- Result Section -->
+    <section class="card result-card hidden" id="result-section">
+      <div class="result-header">
+        <div class="result-header-left">
+          <span class="result-icon">✅</span>
+          <div>
+            <h3 id="result-title">レポートが完成しました</h3>
+            <p id="result-meta" class="result-meta"></p>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button id="download-btn" class="btn btn-success hidden">
+            <span class="btn-icon">⬇️</span>
+            Word文書でダウンロード
+          </button>
+          <button id="new-research-btn" class="btn btn-outline">
+            <span class="btn-icon">➕</span>
+            新しい調査を開始
+          </button>
+        </div>
+      </div>
+
+      <!-- Live streaming output -->
+      <div class="result-content-wrap">
+        <div id="result-content" class="result-content markdown-body"></div>
+      </div>
+    </section>
+
+    <!-- Error Section -->
+    <div class="error-banner hidden" id="error-banner">
+      <span class="error-icon">⚠️</span>
+      <span id="error-message"></span>
+      <button class="error-close" id="error-close">×</button>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Powered by <strong>Claude claude-opus-4-6</strong> · 生成されたレポートは参考情報です。実際の意思決定には専門家への相談を推奨します。</p>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
