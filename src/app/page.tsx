@@ -289,7 +289,7 @@ export default function Home() {
                         label: '平均エンゲージメント率',
                         value:
                           accountDetail.posts.length > 0
-                            ? `${
+                            ? `${(
                                 accountDetail.posts.reduce((s, p) => s + p.engagementRate, 0) /
                                 accountDetail.posts.length
                               ).toFixed(2)}%`
